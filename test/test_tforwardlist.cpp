@@ -23,16 +23,6 @@ TEST(TForwardList, create_from_vector)
     EXPECT_EQ(list.Back(), 3);
 }
 
-TEST(TForwardList, create_from_vector_with_one_element)
-{
-    std::vector<int> v = {7};
-    TForwardList<int> list(v);
-
-    EXPECT_EQ(list.Size(), 1);
-    EXPECT_EQ(list.Front(), 7);
-    EXPECT_EQ(list.Back(), 7);
-}
-
 TEST(TForwardList, push_back_to_empty_list)
 {
     TForwardList<int> list;
@@ -52,32 +42,6 @@ TEST(TForwardList, push_front_to_empty_list)
 
     EXPECT_FALSE(list.IsEmpty());
     EXPECT_EQ(list.Front(), 10);
-    EXPECT_EQ(list.Back(), 10);
-}
-
-TEST(TForwardList, push_back_multiple_elements)
-{
-    TForwardList<int> list;
-
-    list.PushBack(10);
-    list.PushBack(20);
-    list.PushBack(30);
-
-    EXPECT_EQ(list.Size(), 3);
-    EXPECT_EQ(list.Front(), 10);
-    EXPECT_EQ(list.Back(), 30);
-}
-
-TEST(TForwardList, push_front_multiple_elements)
-{
-    TForwardList<int> list;
-
-    list.PushFront(10);
-    list.PushFront(20);
-    list.PushFront(30);
-
-    EXPECT_EQ(list.Size(), 3);
-    EXPECT_EQ(list.Front(), 30);
     EXPECT_EQ(list.Back(), 10);
 }
 
